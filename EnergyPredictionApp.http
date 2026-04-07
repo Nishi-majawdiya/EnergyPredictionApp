@@ -1,0 +1,6 @@
+@EnergyPredictionApp_HostAddress = http://localhost:5162
+
+GET {{EnergyPredictionApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

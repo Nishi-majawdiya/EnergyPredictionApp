@@ -1,0 +1,137 @@
+﻿@{
+    ViewData["Title"] = "Energy Predictor";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 350px;
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+    }
+    label {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ffd700;
+    font-weight: bold;
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #00ffcc;
+    }
+
+    .suggestion {
+        margin-top: 10px;
+        color: #ffd700;
+    }
+
+    .logout-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 8px 15px;
+        background: #ff4b5c;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+</style>
+
+<div class="container">
+
+    <a href="/Account/Logout" class="logout-btn">🚪 Logout</a>
+
+    <h2>⚡ Energy Predictor</h2>
+
+    <!--  auto prediction-->
+    <label>Temperature(°C)</label>
+    <input id="temp" type="number" placeholder="🌡 Temperature" />
+    <label>Hour of Day</label>
+    <input id="hour" type="number" placeholder="⏰ Hour" />
+    <label>Day of Week</label>          
+    <input id="day" type="number" placeholder="📅 Day (1-7)" />
+    <label>Appliances</label>
+    <input id="app" type="number" placeholder="🔌 Appliances" />
+
+    <div class="result">
+        <p id="result">⚡ Predicted: --</p>
+        <p id="suggestion" class="suggestion">💡 Suggestion: --</p>
+    </div>
+
+</div>
+
+<script>
+    function autoPredict() {
+        debugger;
+
+        const temp = document.getElementById("temp").value;
+        const hour = document.getElementById("hour").value;
+        const day = document.getElementById("day").value;
+        const app = document.getElementById("app").value;
+
+        // ❗ अगर inputs खाली हैं तो skip
+        if (!temp || !hour || !day || !app) return;
+
+        const data = {
+            temperature: parseFloat(temp),
+            hour: parseFloat(hour),
+            dayOfWeek: parseFloat(day),
+            appliances: parseFloat(app)
+        };
+
+        fetch('/api/energy/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(result => {
+            document.getElementById("result").innerText =
+                "⚡ Predicted: " + result.predictedUsage.toFixed(2) + " kWh";
+
+            document.getElementById("suggestion").innerText =
+                "💡 " + result.suggestion;
+        });
+    }
+    debugger;
+
+    // in every 5 sec prediction
+    setInterval(autoPredict, 5000);
+</script>

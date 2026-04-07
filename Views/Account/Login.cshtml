@@ -1,0 +1,44 @@
+﻿<style>
+    body {
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        font-family: 'Segoe UI';
+    }
+
+    .container {
+        width: 300px;
+        margin: 100px auto;
+        padding: 30px;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+</style>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form asp-action="Login" method="post">
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+
+        <button type="submit">Login</button>
+        <p style="margin-top:15px; font-size:14px;">
+            New user?
+            <a href="/Account/Register" style="
+                color:#00c6ff;
+                font-weight:bold;
+                text-decoration:none;">
+                Create Account →
+            </a>
+        </p>
+    </form>
+
+    <p style="color:red">@ViewBag.Error</p>
+</div>
